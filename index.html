@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P4 Atomic Structure End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-header { position: sticky; top: 1rem; z-index: 50; }
+        .feedback-item { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen pb-20">
+
+    <div class="max-w-4xl mx-auto p-4 md:p-8">
+        <!-- Sticky Header with Timer and Controls -->
+        <div class="sticky-header mb-8">
+            <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-800 leading-tight">P4 Atomic Structure End of Unit Assessment</h1>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Max Marks: 26</span>
+                    </div>
+                </div>
+
+                <div id="timer-display" class="flex items-center gap-2 px-4 py-2 rounded-full font-mono font-bold bg-slate-100 text-slate-700">
+                    <i class="fas fa-clock"></i>
+                    <span id="timer-text">30:00</span>
+                </div>
+
+                <div id="header-actions" class="flex items-center gap-3">
+                    <button id="submit-btn" onclick="submitAssessment()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-bold shadow-sm transition-all active:scale-95">
+                        Finish Paper
+                    </button>
+                    <button id="restart-btn" onclick="location.reload()" class="hidden p-2 hover:bg-slate-100 rounded-full text-slate-600 transition-colors" title="Restart">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Summary (Hidden until submission) -->
+        <div id="result-summary" class="hidden bg-white border-2 border-blue-500 rounded-2xl p-6 shadow-xl mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i class="fas fa-check-circle text-green-500"></i> Final Results
+            </h2>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <span class="text-slate-500 text-sm block">Total Marks</span>
+                    <span id="final-score" class="text-2xl font-bold">0 / 26</span>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <span class="text-slate-500 text-sm block">Percentage</span>
+                    <span id="final-percent" class="text-2xl font-bold">0%</span>
+                </div>
+                <div class="p-4 bg-blue-600 text-white rounded-xl shadow-inner">
+                    <span class="text-blue-100 text-sm block">Grade</span>
+                    <span id="final-grade" class="text-3xl font-black">U</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="questions-container" class="space-y-8">
+            <!-- Question 1 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 question-card" id="card-q1">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Question 1 – Types of Radiation</h3>
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <div class="mb-4 text-slate-700 space-y-2">
+                    <p class="font-medium text-slate-900">A hospital uses radioactive sources for both medical imaging and cancer treatment.</p>
+                    <p>Describe the three main types of nuclear radiation and explain how their properties make them suitable for different medical uses.</p>
+                </div>
+                <textarea id="ans-q1" class="w-full h-40 p-4 rounded-xl border-2 border-slate-200 transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400" placeholder="Discuss Alpha, Beta, and Gamma radiation in the context of imaging (tracers) and treatment (radiotherapy)..."></textarea>
+                <div id="feedback-q1" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 feedback-item"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 question-card" id="card-q2">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Question 2 – Nuclear Fission Disaster</h3>
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <div class="mb-4 text-slate-700 space-y-2">
+                    <p class="font-medium text-slate-900">A nuclear accident occurred at the Chernobyl Nuclear Power Plant when a reactor overheated and released radioactive materials into the environment.</p>
+                    <p>Explain how nuclear fission occurs in a reactor and describe why a loss of control in the chain reaction can lead to a nuclear disaster.</p>
+                </div>
+                <textarea id="ans-q2" class="w-full h-40 p-4 rounded-xl border-2 border-slate-200 transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400" placeholder="Explain the process of a large nucleus splitting, neutron absorption, and the failure of control mechanisms..."></textarea>
+                <div id="feedback-q2" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 feedback-item"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 question-card" id="card-q3">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Question 3 – Calculating Half-Life</h3>
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-semibold">4 Marks</span>
+                </div>
+                <div class="mb-4 text-slate-700 space-y-2">
+                    <p class="font-medium text-slate-900 italic">A radioactive isotope used in medical treatment has a half-life of 6 hours.</p>
+                    <p class="font-medium text-slate-900 italic">A sample initially has a count rate of 800 counts per minute.</p>
+                    <p>Calculate the count rate after 18 hours.</p>
+                </div>
+                <input type="text" id="ans-q3" class="w-full p-4 rounded-xl border-2 border-slate-200 transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400" placeholder="Type your final count rate and working...">
+                <div id="feedback-q3" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 feedback-item"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 question-card" id="card-q4">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Question 4 – Alpha in Smoke Alarms</h3>
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-semibold">6 Marks</span>
+                </div>
+                <div class="mb-4 text-slate-700 space-y-2">
+                    <p class="font-medium text-slate-900">Ionisation smoke detectors use a small amount of an alpha-emitting radioactive source.</p>
+                    <p>Explain how alpha radiation is used in smoke alarms and why it is suitable for this purpose.</p>
+                </div>
+                <textarea id="ans-q4" class="w-full h-40 p-4 rounded-xl border-2 border-slate-200 transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400" placeholder="Discuss ionisation of air, smoke blocking the flow, and why alpha is chosen over beta/gamma..."></textarea>
+                <div id="feedback-q4" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 feedback-item"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 question-card" id="card-q5">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Question 5 – Contamination vs Irradiation</h3>
+                    <span class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-sm font-semibold">4 Marks</span>
+                </div>
+                <div class="mb-4 text-slate-700 space-y-2">
+                    <p class="font-medium text-slate-900">A laboratory worker is exposed to a radioactive source during an experiment.</p>
+                    <p>Compare radioactive contamination and irradiation.</p>
+                </div>
+                <textarea id="ans-q5" class="w-full h-40 p-4 rounded-xl border-2 border-slate-200 transition-all outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-400" placeholder="Define irradiation vs contamination, noting whether the person becomes radioactive themselves..."></textarea>
+                <div id="feedback-q5" class="hidden mt-4 p-4 bg-blue-50 rounded-xl border border-blue-100 feedback-item"></div>
+            </div>
+        </div>
+
+        <!-- Grade Boundaries Table -->
+        <div class="mt-12 bg-slate-800 text-slate-300 p-6 rounded-2xl">
+            <h4 class="font-bold text-white mb-4 text-center">Grade Boundaries</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[10px] md:text-xs">
+                <div class="p-2 border border-slate-700 rounded">&gt;75%: Grade 9</div>
+                <div class="p-2 border border-slate-700 rounded">70-75%: Grade 8</div>
+                <div class="p-2 border border-slate-700 rounded">60-70%: Grade 7</div>
+                <div class="p-2 border border-slate-700 rounded">50-60%: Grade 6</div>
+                <div class="p-2 border border-slate-700 rounded">45-50%: Grade 5</div>
+                <div class="p-2 border border-slate-700 rounded">40-45%: Grade 4</div>
+                <div class="p-2 border border-slate-700 rounded">30-40%: Grade 3</div>
+                <div class="p-2 border border-slate-700 rounded">20-30%: Grade 2</div>
+                <div class="p-2 border border-slate-700 rounded">10-20%: Grade 1</div>
+                <div class="p-2 border border-slate-700 rounded">&lt;10%: U</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 1800; // 30 minutes
+        let timerInterval;
+        let submitted = false;
+
+        const markScheme = {
+            q1: [
+                { words: ['alpha', 'helium nucleus', '2 protons 2 neutrons'], desc: 'Identified Alpha' },
+                { words: ['beta', 'electron', 'high speed electron'], desc: 'Identified Beta' },
+                { words: ['gamma', 'wave', 'electromagnetic'], desc: 'Identified Gamma' },
+                { words: ['penetrating', 'penetration', 'lead', 'aluminium', 'skin'], desc: 'Discussion of Penetration' },
+                { words: ['tracer', 'imaging', 'short half-life'], desc: 'Medical: Imaging context' },
+                { words: ['cancer', 'radiotherapy', 'kill cells', 'tumor'], desc: 'Medical: Treatment context' }
+            ],
+            q2: [
+                { words: ['neutron', 'absorbed'], desc: 'Neutron absorption' },
+                { words: ['uranium', 'plutonium', 'large nucleus'], desc: 'Fissile material' },
+                { words: ['splits', 'daughter nuclei', 'fragments'], desc: 'Splitting process' },
+                { words: ['chain reaction', 'release neutrons'], desc: 'Chain reaction mechanism' },
+                { words: ['control rods', 'moderator', 'absorb neutrons'], desc: 'Control mechanism' },
+                { words: ['meltdown', 'overheating', 'explosion', 'pressure'], desc: 'Consequences of failure' }
+            ],
+            q4: [
+                { words: ['ionise', 'ionize', 'ionisation'], desc: 'Ionisation of air' },
+                { words: ['current', 'circuit', 'flow'], desc: 'Mention of electric current' },
+                { words: ['smoke', 'absorbs', 'blocks'], desc: 'Smoke blocking particles' },
+                { words: ['drop', 'decrease', 'stops', 'alarm sounds'], desc: 'Current drop triggers alarm' },
+                { words: ['safe', 'low penetration', 'stopped by skin'], desc: 'Safety suitability' },
+                { words: ['long half-life', 'constant'], desc: 'Maintenance/Consistency' }
+            ],
+            q5: [
+                { words: ['irradiation', 'exposure', 'outside'], desc: 'Irradiation definition' },
+                { words: ['contamination', 'unwanted', 'inside', 'on skin'], desc: 'Contamination definition' },
+                { words: ['not become radioactive', 'irradiation does not'], desc: 'Key difference: Radioactivity of object' },
+                { words: ['hazard', 'damage dna', 'cells'], desc: 'Biological hazard' }
+            ]
+        };
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitAssessment();
+                    return;
+                }
+                timeLeft--;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            const timerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            document.getElementById('timer-text').innerText = timerText;
+            
+            if (timeLeft < 300) {
+                document.getElementById('timer-display').className = 'flex items-center gap-2 px-4 py-2 rounded-full font-mono font-bold bg-red-100 text-red-600 animate-pulse';
+            }
+        }
+
+        function getGrade(percent) {
+            if (percent >= 75) return "9";
+            if (percent >= 70) return "8";
+            if (percent >= 60) return "7";
+            if (percent >= 50) return "6";
+            if (percent >= 45) return "5";
+            if (percent >= 40) return "4";
+            if (percent >= 30) return "3";
+            if (percent >= 20) return "2";
+            if (percent >= 10) return "1";
+            return "U";
+        }
+
+        function submitAssessment() {
+            if (submitted) return;
+            submitted = true;
+            clearInterval(timerInterval);
+
+            let totalScore = 0;
+            const results = {};
+
+            // Q1, Q2, Q4, Q5 automated keyword marking
+            ['q1', 'q2', 'q4', 'q5'].forEach(q => {
+                const text = document.getElementById(`ans-${q}`).value.toLowerCase();
+                let score = 0;
+                let comments = [];
+                markScheme[q].forEach(k => {
+                    if (k.words.some(w => text.includes(w))) {
+                        score++;
+                        comments.push(k.desc);
+                    }
+                });
+                results[q] = { score, comments, max: (q === 'q1' || q === 'q2' || q === 'q4') ? 6 : 4 };
+                totalScore += score;
+            });
+
+            // Q3 Manual Check
+            const q3Text = document.getElementById('ans-q3').value.toLowerCase();
+            let q3Score = 0;
+            if (q3Text.includes('18/6') || q3Text.includes('3 half-lives') || q3Text.includes('18 / 6')) q3Score += 2;
+            if (q3Text.includes('100')) q3Score += 2;
+            else if (q3Text.includes('200') || q3Text.includes('400')) q3Score += 1;
+            results.q3 = { score: q3Score, max: 4 };
+            totalScore += q3Score;
+
+            // Update UI
+            document.getElementById('result-summary').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${totalScore} / 26`;
+            const percentage = Math.round((totalScore / 26) * 100);
+            document.getElementById('final-percent').innerText = `${percentage}%`;
+            document.getElementById('final-grade').innerText = getGrade(percentage);
+
+            // Toggle Actions
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('restart-btn').classList.remove('hidden');
+
+            // Show Feedback
+            Object.keys(results).forEach(q => {
+                const feedbackDiv = document.getElementById(`feedback-${q}`);
+                const input = document.getElementById(`ans-${q}`);
+                input.disabled = true;
+                input.className += ' bg-slate-50 border-slate-200 cursor-not-allowed';
+                
+                feedbackDiv.classList.remove('hidden');
+                let html = `<p class="font-bold text-blue-800 text-sm uppercase mb-2">Examiner's Feedback: ${results[q].score}/${results[q].max}</p>`;
+                
+                if (q === 'q3') {
+                    html += `<p class="text-sm text-blue-700">Method: 18h / 6h = 3 half-lives. 800 → 400 → 200 → 100. Correct answer: 100 cpm.</p>`;
+                } else if (results[q].comments.length > 0) {
+                    html += `<ul class="text-sm text-blue-700 space-y-1">` + 
+                            results[q].comments.map(c => `<li>✓ ${c}</li>`).join('') + 
+                            `</ul>`;
+                } else {
+                    html += `<p class="text-sm text-blue-700 italic">No specific marks awarded based on key terms. Review the mark scheme for required terminology.</p>`;
+                }
+                feedbackDiv.innerHTML = html;
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
